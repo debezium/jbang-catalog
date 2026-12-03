@@ -24,6 +24,7 @@ import io.quarkus.runtime.annotations.RegisterForReflection;
         io.debezium.jbang.configuration.Oci.class,
         io.debezium.jbang.configuration.Registry.class,
         io.debezium.jbang.configuration.Artifact.class,
+        io.debezium.jbang.configuration.Authentication.class,
         io.debezium.jbang.connectors.ConnectorsConfig.class,
         io.debezium.jbang.connectors.ConnectorRegistry.ConnectorEntry.class,
         io.debezium.jbang.connectors.ConnectorRegistry.SinkEntry.class,

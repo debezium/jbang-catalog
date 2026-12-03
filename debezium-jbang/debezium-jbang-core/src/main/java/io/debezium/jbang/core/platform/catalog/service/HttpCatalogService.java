@@ -7,6 +7,7 @@ package io.debezium.jbang.core.platform.catalog.service;
 
 import java.net.URI;
 
+import io.debezium.jbang.core.auth.BearerTokenFilter;
 import io.debezium.jbang.core.platform.catalog.api.CatalogAPI;
 import io.debezium.jbang.core.platform.catalog.dto.ComponentDescriptor;
 import io.quarkus.rest.client.reactive.QuarkusRestClientBuilder;
@@ -20,6 +21,7 @@ public class HttpCatalogService implements CatalogService {
         this.catalogAPI = QuarkusRestClientBuilder.newBuilder()
                 .baseUri(platformAddress)
                 .httpClientOptions(new HttpClientOptions())
+                .register(new BearerTokenFilter(platformAddress.toString()))
                 .build(CatalogAPI.class);
     }
 
