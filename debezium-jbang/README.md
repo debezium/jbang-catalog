@@ -3,7 +3,7 @@
 The Debezium CLI manages the lifecycle of CDC pipelines. It has two subsystems:
 
 * **Build** (`init`, `validate`, `build`, `push`): scaffolds a `dbz.yaml` descriptor and assembles a standalone Debezium Server ZIP or a daemonless OCI image.
-* **Platform** (`catalog`, `connection`, `source`, `destination`, `transform`, `pipeline`, `switch`, `config`): talks to the REST API of a Debezium Management Platform.
+* **Platform** (`auth`, `catalog`, `connection`, `source`, `destination`, `transform`, `pipeline`, `switch`, `config`): talks to the REST API of a Debezium Management Platform.
 
 The full command reference is in the [official documentation](https://debezium.io/documentation/reference/3.8/operations/debezium-cli.html).
 
@@ -89,6 +89,7 @@ debezium push --registry ghcr.io/my-org
 # Platform subsystem
 debezium config set --env=dev platform-url https://dev.example.com
 debezium switch dev
+debezium auth login --issuer https://sso.example.com/realms/dev   # only for a platform with OIDC enabled
 debezium catalog list
 debezium pipeline list
 ```

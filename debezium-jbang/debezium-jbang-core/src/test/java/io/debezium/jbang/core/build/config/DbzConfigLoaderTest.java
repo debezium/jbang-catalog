@@ -138,9 +138,9 @@ class DbzConfigLoaderTest {
 
     private void assertTopicPrefixOnSourceOnly(String source, String sink) throws IOException {
         Path file = tempDir.resolve(source + "-" + sink + ".yaml");
-        Files.writeString(file, DbzConfigLoader.loadTemplate(source, sink));
+        Files.writeString(file, underTest.loadTemplate(source, sink));
 
-        DbzConfig config = DbzConfigLoader.load(file);
+        DbzConfig config = underTest.load(file);
 
         assertThat(config.source().config()).containsEntry("topic.prefix", "cdc");
         if (config.sink().config() != null) {
