@@ -28,6 +28,7 @@
         <module>debezium-jbang-configuration</module>
         <module>debezium-jbang-core</module>
         <module>debezium-jbang-main</module>
+        <module>debezium-jbang-mcp</module>
     </modules>
 
 

@@ -21,6 +21,7 @@
         <quarkus-version>4.0.0.CR1</quarkus-version>
         <version.jandex>3.5.3</version.jandex>
         <version.oras>0.8.2</version.oras>
+        <version.quarkus-mcp-server>1.0.0.CR1</version.quarkus-mcp-server>
     </properties>
 
     <dependencyManagement>
@@ -34,6 +35,13 @@
                 <groupId>io.quarkus.platform</groupId>
                 <artifactId>quarkus-bom</artifactId>
                 <version>${quarkus-version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.mcp</groupId>
+                <artifactId>quarkus-mcp-server-bom</artifactId>
+                <version>${version.quarkus-mcp-server}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
